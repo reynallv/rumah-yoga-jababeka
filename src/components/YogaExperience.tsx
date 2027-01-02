@@ -71,6 +71,7 @@ export function YogaExperience() {
 
   const handleSelectMode = (nextId: YogaModeId) => {
     setActiveId(nextId);
+    window.dispatchEvent(new CustomEvent("lenis-scroll-to", { detail: 0 }));
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 

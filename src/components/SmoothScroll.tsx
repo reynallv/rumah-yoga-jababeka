@@ -16,6 +16,13 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     const tick = (t: number) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+
+    const onLenisScrollTo = (ev: Event) => {
+      const target = (ev as CustomEvent<number>).detail ?? 0;
+      lenis.scrollTo(target, { duration: 0.7, force: true });
+    };
+    window.addEventListener("lenis-scroll-to", onLenisScrollTo);
+
     let timer: ReturnType<typeof setTimeout> | null = null;
     const ro = new ResizeObserver(() => {
       if (timer) clearTimeout(timer);
@@ -23,6 +30,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     });
     ro.observe(document.documentElement);
     return () => {
+      window.removeEventListener("lenis-scroll-to", onLenisScrollTo);
       if (timer) clearTimeout(timer);
       ro.disconnect();
       gsap.ticker.remove(tick);
